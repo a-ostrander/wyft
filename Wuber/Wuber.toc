@@ -90,6 +90,7 @@ Theme\Skins\Shadow.lua
 Theme\Skins\DaylightDeluxe.lua
 Theme\Skins\MidnightNeon.lua
 Theme\Skins\ColorblindSafe.lua
+Theme\Skins\Wyft.lua
 Theme\Anim.lua
 Theme\Widgets.lua
 Theme\Forms.lua

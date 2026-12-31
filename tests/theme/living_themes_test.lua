@@ -1,4 +1,4 @@
--- Tests for Living Themes: Theme.Skins.Registry, all 9 living skins, colourblind-safe overrides,
+-- Tests for Living Themes: Theme.Skins.Registry, all 10 living skins, colourblind-safe overrides,
 -- live switching, UI.ThemePicker (+ 20s /wuber theme test showcase), UI.QuickSetup, and /wuber theme commands.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -14,6 +14,7 @@ local EXPECTED_SKINS = {
 	"daylight_deluxe",
 	"midnight_neon",
 	"colorblind_safe",
+	"wyft",
 }
 
 local function loadWorld(opts)
@@ -28,7 +29,7 @@ local function loadWorld(opts)
 	return W, w, r.env, r
 end
 
-test("LivingThemes.Registry: all 9 skins registered, T.THEME_ORDER intact, live switching clean", function()
+test("LivingThemes.Registry: all 10 skins registered, T.THEME_ORDER intact, live switching clean", function()
 	local W, w = loadWorld()
 	local Th = W.Theme
 	local S = Th and Th.Skins
@@ -38,7 +39,7 @@ test("LivingThemes.Registry: all 9 skins registered, T.THEME_ORDER intact, live 
 	ok(type(Th.THEME_ORDER) == "table" and #Th.THEME_ORDER == 9, "T.THEME_ORDER still has 9 legacy themes")
 
 	local order = S.Order()
-	eq(#order, 9, "9 living skins registered")
+	eq(#order, 10, "10 living skins registered")
 	local seen = {}
 	for _, id in ipairs(order) do seen[id] = true end
 	for _, id in ipairs(EXPECTED_SKINS) do
@@ -60,7 +61,7 @@ test("LivingThemes.Registry: all 9 skins registered, T.THEME_ORDER intact, live 
 		ok(ps.mediumCount >= 24 and ps.highCount >= 46, id .. " bold particle counts")
 	end
 
-	-- Verify all 9 skins have distinct materialTex, frameTex, fxSheet
+	-- Verify all 10 skins have distinct materialTex, frameTex, fxSheet
 	local seenTex, seenFrame, seenSheet = {}, {}, {}
 	for _, id in ipairs(EXPECTED_SKINS) do
 		local skin = S.Get(id)
@@ -264,7 +265,7 @@ local function readabilityFailures(S, ids)
 	return bad
 end
 
-test("LivingThemes.Readability: every text role on every surface, all 9 skins, colourblind off and on", function()
+test("LivingThemes.Readability: every text role on every surface, 10 skins, colourblind off and on", function()
 	local W, w = loadWorld()
 	local S = W.Theme.Skins
 	local bad = readabilityFailures(S, EXPECTED_SKINS)
@@ -355,13 +356,13 @@ test("LivingThemes.Assets: default look untouched; all painted TGAs exist, power
 	T.clean(w)
 end)
 
--- guard: the login memory budget (a login on a look that is not a skin builds none of the nine palettes, about 80 KB)
+-- guard: the login memory budget (a login on a look that is not a skin builds none of the ten palettes, about 80 KB)
 test("LivingThemes.Registry: a login on classic builds no skin; each is built on first use, the list keeps its order", function()
 	local W = loadWorld()
 	local Th = W.Theme
 	local S = Th.Skins
 	eq(next(S.MAP), nil, "no skin built at login on classic")
-	eq(#S.PENDING, 9, "the nine skins wait in the list")
+	eq(#S.PENDING, 10, "the ten skins wait in the list")
 	for i = 1, #S.PENDING do
 		local d = S.PENDING[i]
 		ok(type(d.id) == "string" and d.hex == nil and type(d.build) == "function", "skin " .. tostring(d.id) .. ": definition deferred at login")
